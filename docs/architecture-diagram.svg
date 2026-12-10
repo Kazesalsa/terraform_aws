@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="810" viewBox="0 0 1340 810">
+  <defs>
+    <style>
+      .txt { font-family: Arial, "Liberation Sans", "DejaVu Sans", Helvetica, sans-serif; fill: #000000; }
+      .bold { font-weight: 700; }
+      .lbl { font-family: Arial, "Liberation Sans", "DejaVu Sans", Helvetica, sans-serif; font-size: 12px; fill: #111111; }
+      .vpc-lbl { font-family: Arial, "Liberation Sans", "DejaVu Sans", Helvetica, sans-serif; font-size: 20px; fill: #111111; }
+      .sub-lbl { font-family: Arial, "Liberation Sans", "DejaVu Sans", Helvetica, sans-serif; font-size: 13px; fill: #1E293B; }
+    </style>
+
+    <linearGradient id="grad-igw" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2CC"/>
+      <stop offset="100%" stop-color="#FFD966"/>
+    </linearGradient>
+    <linearGradient id="grad-cw" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2CC"/>
+      <stop offset="100%" stop-color="#F6D58E"/>
+    </linearGradient>
+
+    <marker id="arr-black" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6AA84F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6C8EBF"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#CC0000"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#666666"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="1340" height="810" fill="#FFFFFF"/>
+
+  <!-- ================= TOP ROW: ACTORS & GITHUB ================= -->
+  <!-- DEV 1 -->
+  <rect x="28" y="24" width="172" height="52" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="114" y="46" text-anchor="middle" class="txt bold" font-size="13">DEV 1 (TÀI)</text>
+  <text x="114" y="64" text-anchor="middle" class="txt" font-size="12">Terraform CLI</text>
+
+  <!-- GitHub Repository -->
+  <rect x="234" y="29" width="130" height="42" rx="6" fill="#F2F2F2" stroke="#888888" stroke-width="1.2"/>
+  <text x="299" y="48" text-anchor="middle" class="txt bold" font-size="12.5">GITHUB REPO</text>
+  <text x="299" y="63" text-anchor="middle" class="txt" font-size="11">.tf modules only</text>
+
+  <!-- DEV 2 -->
+  <rect x="398" y="24" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="495" y="46" text-anchor="middle" class="txt bold" font-size="13">DEV 2 (KIỆT)</text>
+  <text x="495" y="64" text-anchor="middle" class="txt" font-size="12">Local CLI / CloudShell</text>
+
+  <!-- USER / BROWSER (perfectly aligned on central axis x=725!) -->
+  <rect x="636" y="24" width="178" height="48" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="725" y="53" text-anchor="middle" class="txt bold" font-size="13.5">USER / BROWSER</text>
+
+  <!-- INTERNET -->
+  <rect x="663" y="104" width="124" height="36" rx="5" fill="#F2F2F2" stroke="#888888" stroke-width="1.2"/>
+  <text x="725" y="127" text-anchor="middle" class="txt bold" font-size="12.5">INTERNET</text>
+
+  <!-- Internet Gateway -->
+  <rect x="643" y="176" width="164" height="40" rx="6" fill="url(#grad-igw)" stroke="#D6B656" stroke-width="1.2"/>
+  <text x="725" y="201" text-anchor="middle" class="txt bold" font-size="13">Internet Gateway</text>
+
+  <!-- ================= LEFT OUTSIDE VPC: S3, DYNAMODB, IAM ================= -->
+  <!-- Amazon S3 -->
+  <rect x="28" y="280" width="196" height="84" rx="10" fill="#E0C500" stroke="#B09500" stroke-width="1.2"/>
+  <text x="126" y="311" text-anchor="middle" class="txt bold" font-size="13.5">Amazon S3</text>
+  <text x="126" y="330" text-anchor="middle" class="txt bold" font-size="12.5">Remote State (.tfstate)</text>
+  <text x="126" y="348" text-anchor="middle" class="txt" font-size="11">Versioning + AES-256</text>
+
+  <!-- Amazon DynamoDB -->
+  <rect x="28" y="456" width="196" height="84" rx="10" fill="#E0C500" stroke="#B09500" stroke-width="1.2"/>
+  <text x="126" y="487" text-anchor="middle" class="txt bold" font-size="13.5">Amazon DynamoDB</text>
+  <text x="126" y="506" text-anchor="middle" class="txt bold" font-size="12.5">State Locking</text>
+  <text x="126" y="524" text-anchor="middle" class="txt" font-size="11">LockID (PAY_PER_REQUEST)</text>
+
+  <!-- AWS IAM (LabRole) -->
+  <rect x="28" y="636" width="196" height="72" rx="10" fill="#F5F5F5" stroke="#888888" stroke-width="1.2"/>
+  <text x="126" y="665" text-anchor="middle" class="txt bold" font-size="13.5">AWS IAM</text>
+  <text x="126" y="685" text-anchor="middle" class="txt" font-size="12">LabRole / LabInstanceProfile</text>
+
+  <!-- ================= CENTER: VPC CONTAINER (Centered at x=725) ================= -->
+  <rect x="370" y="244" width="710" height="534" rx="22" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+  <text x="1058" y="274" text-anchor="end" class="vpc-lbl">VPC</text>
+  <text x="1058" y="294" text-anchor="end" class="lbl" fill="#444444">us-east-1  |  Workspaces: dev / prod</text>
+
+  <!-- Application Load Balancer (ELB) centered at x=725 -->
+  <rect x="595" y="308" width="260" height="54" rx="7" fill="#F59B14" stroke="#C97A00" stroke-width="1.2"/>
+  <text x="725" y="332" text-anchor="middle" class="txt bold" font-size="13.5">Application Load Balancer</text>
+  <text x="725" y="350" text-anchor="middle" class="txt" font-size="12">ELB (HTTP :80 • Target Group)</text>
+
+  <!-- PUBLIC SUBNET 1 (AZ 1a) -->
+  <rect x="402" y="424" width="302" height="316" rx="18" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+  <text x="688" y="450" text-anchor="end" class="sub-lbl">PUBLIC SUBNET 1</text>
+  <text x="688" y="468" text-anchor="end" class="lbl" fill="#334155">us-east-1a (10.0.1.0/24)</text>
+
+  <!-- EC2 Instance 1 -->
+  <rect x="444" y="538" width="218" height="74" rx="8" fill="#F59B14" stroke="#C97A00" stroke-width="1.2"/>
+  <text x="553" y="566" text-anchor="middle" class="txt bold" font-size="13">EC2 — Web Server 1</text>
+  <text x="553" y="585" text-anchor="middle" class="txt" font-size="11.5">t3.micro / t3.small (Module: ec2)</text>
+  <text x="553" y="601" text-anchor="middle" class="txt" font-size="11">SG: HTTP :80 from ALB only</text>
+
+  <!-- PUBLIC SUBNET 2 (AZ 1b) -->
+  <rect x="746" y="424" width="302" height="316" rx="18" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+  <text x="1032" y="450" text-anchor="end" class="sub-lbl">PUBLIC SUBNET 2</text>
+  <text x="1032" y="468" text-anchor="end" class="lbl" fill="#334155">us-east-1b (10.0.2.0/24)</text>
+
+  <!-- EC2 Instance 2 -->
+  <rect x="788" y="538" width="218" height="74" rx="8" fill="#F59B14" stroke="#C97A00" stroke-width="1.2"/>
+  <text x="897" y="566" text-anchor="middle" class="txt bold" font-size="13">EC2 — Web Server 2</text>
+  <text x="897" y="585" text-anchor="middle" class="txt" font-size="11.5">t3.micro / t3.small (Module: ec2)</text>
+  <text x="897" y="601" text-anchor="middle" class="txt" font-size="11">SG: HTTP :80 from ALB only</text>
+
+  <!-- ================= RIGHT OUTSIDE VPC: CLOUDWATCH ================= -->
+  <rect x="1142" y="624" width="174" height="82" rx="10" fill="url(#grad-cw)" stroke="#D6B656" stroke-width="1.2"/>
+  <text x="1229" y="659" text-anchor="middle" class="txt bold" font-size="13">Amazon CloudWatch</text>
+  <text x="1229" y="679" text-anchor="middle" class="txt bold" font-size="12.5">Logs &amp; Metrics</text>
+
+  <!-- ================= ARROWS (CLEAN ORTHOGONAL, ZERO OVERLAP) ================= -->
+
+  <!-- Git push/pull -->
+  <line x1="202" y1="50" x2="231" y2="50" stroke="#111111" stroke-width="1.3" marker-start="url(#arr-black)" marker-end="url(#arr-black)"/>
+  <text x="217" y="42" text-anchor="middle" class="lbl">git</text>
+
+  <line x1="366" y1="50" x2="395" y2="50" stroke="#111111" stroke-width="1.3" marker-start="url(#arr-black)" marker-end="url(#arr-black)"/>
+  <text x="381" y="42" text-anchor="middle" class="lbl">git</text>
+
+  <!-- DEV 1 <-> Amazon S3 (Green line, echoing sample) -->
+  <line x1="92" y1="78" x2="92" y2="276" stroke="#6AA84F" stroke-width="1.6" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <text x="100" y="160" class="lbl">Read / Write</text>
+  <text x="100" y="176" class="lbl">dev &amp; prod .tfstate</text>
+
+  <!-- DEV 1 -> Amazon DynamoDB (Black orthogonal; label sits in clean open space to the left of x=272!) -->
+  <path d="M 176 76 L 176 124 L 272 124 L 272 480 L 227 480" fill="none" stroke="#111111" stroke-width="1.3" marker-end="url(#arr-black)"/>
+  <text x="262" y="220" text-anchor="end" class="lbl">Acquire / Release</text>
+  <text x="262" y="236" text-anchor="end" class="lbl">LockID</text>
+
+  <!-- DEV 2 -> Amazon DynamoDB (Red dashed: Concurrent apply blocked) -->
+  <path d="M 454 76 L 454 156 L 312 156 L 312 512 L 227 512" fill="none" stroke="#CC0000" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+  <text x="383" y="148" text-anchor="middle" class="lbl" fill="#CC0000">Concurrent lock (Blocked)</text>
+
+  <!-- DEV 2 (Team) -> VPC (Blue dashed: Terraform deploy / manage) -->
+  <path d="M 526 76 L 526 240" fill="none" stroke="#6C8EBF" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-blue)"/>
+  <text x="534" y="196" class="lbl">Terraform</text>
+  <text x="534" y="212" class="lbl">deploy / manage</text>
+
+  <!-- USER / BROWSER -> INTERNET -> Internet Gateway -> ALB (One straight central axis x=725!) -->
+  <line x1="725" y1="72" x2="725" y2="101" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+  <line x1="725" y1="140" x2="725" y2="173" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+  <text x="733" y="162" class="lbl">HTTP</text>
+  <line x1="725" y1="216" x2="725" y2="305" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+
+  <!-- ALB -> EC2 1 & EC2 2 straight down exact same central axis x=725! -->
+  <path d="M 725 362 L 725 575 L 665 575" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+  <path d="M 725 575 L 785 575" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+  <text x="735" y="394" class="lbl">HTTP :80 (Load balanced)</text>
+
+  <!-- EC2 2 / VPC -> CloudWatch (Black orthogonal; label sits cleanly ABOVE line at y=576!) -->
+  <path d="M 1006 585 L 1110 585 L 1110 665 L 1139 665" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr-black)"/>
+  <text x="1142" y="576" text-anchor="middle" class="lbl">Logs / Metrics</text>
+
+  <!-- AWS IAM (LabRole) -> EC2 1 (Thin dashed gray line) -->
+  <path d="M 224 672 L 553 672 L 553 615" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <text x="296" y="664" text-anchor="middle" class="lbl" fill="#444444">Attach profile</text>
+</svg>
