@@ -1,0 +1,48 @@
+# Week 1 Verification Log — AWS Academy Learner Lab
+# Account ID: 291512152185 | Region: us-east-1 | Date: Thu Dec 10 21:02:28 +07 2026
+
+$ aws sts get-caller-identity
+{
+    "UserId": "AROAUHX32OB4RX45HVTD5:user5765900=24110321@student.hcmute.edu.vn",
+    "Account": "291512152185",
+    "Arn": "arn:aws:sts::291512152185:assumed-role/voclabs/user5765900=24110321@student.hcmute.edu.vn"
+}
+
+$ aws configure get region
+us-east-1
+
+$ date
+Thu Dec 10 09:02:28 PM +07 2026
+
+$ terraform output
+aws_region = "us-east-1"
+lock_table_arn = "arn:aws:dynamodb:us-east-1:291512152185:table/tf-locks"
+lock_table_name = "tf-locks"
+state_bucket_arn = "arn:aws:s3:::tf-state-tai"
+state_bucket_name = "tf-state-tai"
+
+$ terraform plan
+data.aws_s3_bucket.terraform_state: Reading...
+aws_dynamodb_table.terraform_locks: Refreshing state... [id=tf-locks]
+data.aws_s3_bucket.terraform_state: Read complete after 2s [id=tf-state-tai]
+aws_s3_bucket_public_access_block.terraform_state: Refreshing state... [id=tf-state-tai]
+aws_s3_bucket_versioning.terraform_state: Refreshing state... [id=tf-state-tai]
+aws_s3_bucket_server_side_encryption_configuration.terraform_state: Refreshing state... [id=tf-state-tai]
+
+No changes. Your infrastructure matches the configuration.
+
+$ aws s3 ls
+2026-12-10 20:08:54 tf-state-tai
+
+$ aws dynamodb list-tables
+{
+    "TableNames": [
+        "tf-locks"
+    ]
+}
+
+$ aws iam get-role --role-name LabRole --query "Role.{RoleName:RoleName,Arn:Arn}"
+{
+    "RoleName": "LabRole",
+    "Arn": "arn:aws:iam::291512152185:role/LabRole"
+}

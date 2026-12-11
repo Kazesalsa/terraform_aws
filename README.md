@@ -36,10 +36,11 @@ terraform-aws-state-locking/
 │   ├── ec2/                   # EC2 Web Servers (t3.micro/t3.small, user_data demo)
 │   └── alb/                   # Application Load Balancer, Target Group, Listener HTTP :80
 ├── infra/                     # Tuần 2-3: Cấu hình chính gọi modules + backend S3/DynamoDB + dev/prod workspaces
-├── docs/                      # Sơ đồ kiến trúc & ảnh minh chứng theo từng tuần
+├── docs/                      # Sơ đồ kiến trúc (png, drawio) và tài liệu báo cáo
 │   ├── architecture-diagram.png
-│   ├── architecture-diagram.drawio
-│   └── week1/
+│   └── architecture-diagram.drawio
+├── evidence/                  # Bằng chứng triển khai theo từng tuần (ảnh chụp, log CLI)
+│   └── week-1/
 ├── .gitignore                 # Chặn .terraform/, *.tfstate*, *.tfvars, credentials
 └── README.md
 ```
