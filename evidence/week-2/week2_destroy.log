@@ -1,0 +1,1734 @@
+=== 1. Checking AWS Learner Lab Session & Region ===
+{
+    "UserId": "AROAUHX32OB4RX45HVTD5:user5765900=24110321@student.hcmute.edu.vn",
+    "Account": "291512152185",
+    "Arn": "arn:aws:sts::291512152185:assumed-role/voclabs/user5765900=24110321@student.hcmute.edu.vn"
+}
+Region: us-east-1
+Thu Dec 17 09:07:57 PM +07 2026
+Initializing the backend...
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+=== Destroying Workspace: prod ===
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+
+Switched to workspace "prod".
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-0da2ddfa446c11bac]
+module.ec2.data.aws_ami.al2023: Read complete after 2s [id=ami-0590dd8431f7aba1d]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-0d08698ae71a54684]
+module.vpc.aws_security_group.alb: Refreshing state... [id=sg-0c673b8b0eb28e74f]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-01e59b1b6febd6298]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-04ac5e1cd98f787fc]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-055c44e7cfb0078e7]
+module.vpc.aws_security_group.ec2: Refreshing state... [id=sg-0f9164625c944e43a]
+module.alb.aws_lb_target_group.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Refreshing state... [id=sgr-0b9d84317ac664a08]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-04ce51952c644946e]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Refreshing state... [id=sgr-0e6bf76ee08599d1d]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Refreshing state... [id=sgr-040dedacd3a7656c9]
+module.vpc.aws_route.public_internet: Refreshing state... [id=r-rtb-01e59b1b6febd62981080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-00ba75a8345d11862]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-07f73462a318a6ef8]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a]
+module.ec2.aws_instance.web[0]: Refreshing state... [id=i-0c463ed73b5d41fa8]
+module.ec2.aws_instance.web[1]: Refreshing state... [id=i-018c9fd9637cedc37]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-prod-alb/fd9180f67867cc4a/1edf2c265cee33ba]
+module.alb.aws_lb_target_group_attachment.web[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901978600000005]
+module.alb.aws_lb_target_group_attachment.web[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901550700000004]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.alb.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a" -> null
+      - arn_suffix                                                   = "app/tf-lab-prod-alb/fd9180f67867cc4a" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "tf-lab-prod-alb-763760494.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "tf-lab-prod-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - security_groups                                              = [
+          - "sg-0c673b8b0eb28e74f",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-04ac5e1cd98f787fc",
+          - "subnet-055c44e7cfb0078e7",
+        ] -> null
+      - tags                                                         = {
+          - "Name" = "tf-lab-prod-alb"
+        } -> null
+      - tags_all                                                     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-alb"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                                       = "vpc-0da2ddfa446c11bac" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-04ac5e1cd98f787fc" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-055c44e7cfb0078e7" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.alb.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-prod-alb/fd9180f67867cc4a/1edf2c265cee33ba" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-prod-alb/fd9180f67867cc4a/1edf2c265cee33ba" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.alb.aws_lb_target_group.this will be destroyed
+  - resource "aws_lb_target_group" "this" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+      - arn_suffix                         = "targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "tf-lab-prod-tg" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "tf-lab-prod-tg"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-tg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-0da2ddfa446c11bac" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[0] will be destroyed
+  - resource "aws_lb_target_group_attachment" "web" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901978600000005" -> null
+      - port             = 80 -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+      - target_id        = "i-0c463ed73b5d41fa8" -> null
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[1] will be destroyed
+  - resource "aws_lb_target_group_attachment" "web" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901550700000004" -> null
+      - port             = 80 -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f" -> null
+      - target_id        = "i-018c9fd9637cedc37" -> null
+    }
+
+  # module.ec2.aws_instance.web[0] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-0590dd8431f7aba1d" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:instance/i-0c463ed73b5d41fa8" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-0c463ed73b5d41fa8" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.small" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0e32d2bfdf2d54494" -> null
+      - private_dns                          = "ip-10-1-1-112.ec2.internal" -> null
+      - private_ip                           = "10.1.1.112" -> null
+      - public_dns                           = "ec2-3-84-202-111.compute-1.amazonaws.com" -> null
+      - public_ip                            = "3.84.202.111" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-04ac5e1cd98f787fc" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-prod-web-1"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-web-1"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = "905ae021536c2f807434b6d0b1740f1fab024b02" -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-0f9164625c944e43a",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:291512152185:key/f078354b-0911-4880-aa90-7b6a49b2b34d" -> null
+          - tags                  = {
+              - "Name" = "tf-lab-prod-web-1-ebs"
+            } -> null
+          - tags_all              = {
+              - "Environment" = "prod"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "tf-lab-prod-web-1-ebs"
+              - "Owner"       = "24110321-24110267"
+              - "Project"     = "terraform-state-locking"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-069317fc9044cf3df" -> null
+          - volume_size           = 16 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.ec2.aws_instance.web[1] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-0590dd8431f7aba1d" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:instance/i-018c9fd9637cedc37" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1b" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-018c9fd9637cedc37" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.small" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-02f0f2b34a91a0a83" -> null
+      - private_dns                          = "ip-10-1-2-96.ec2.internal" -> null
+      - private_ip                           = "10.1.2.96" -> null
+      - public_dns                           = "ec2-32-197-46-183.compute-1.amazonaws.com" -> null
+      - public_ip                            = "32.197.46.183" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-055c44e7cfb0078e7" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-prod-web-2"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-web-2"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = "32197f8ff9afcc396caec3da6367fb1b8549c85d" -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-0f9164625c944e43a",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:291512152185:key/f078354b-0911-4880-aa90-7b6a49b2b34d" -> null
+          - tags                  = {
+              - "Name" = "tf-lab-prod-web-2-ebs"
+            } -> null
+          - tags_all              = {
+              - "Environment" = "prod"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "tf-lab-prod-web-2-ebs"
+              - "Owner"       = "24110321-24110267"
+              - "Project"     = "terraform-state-locking"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-04fa119d97e77591e" -> null
+          - volume_size           = 16 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:291512152185:internet-gateway/igw-0d08698ae71a54684" -> null
+      - id       = "igw-0d08698ae71a54684" -> null
+      - owner_id = "291512152185" -> null
+      - tags     = {
+          - "Name" = "tf-lab-prod-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-igw"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id   = "vpc-0da2ddfa446c11bac" -> null
+    }
+
+  # module.vpc.aws_route.public_internet will be destroyed
+  - resource "aws_route" "public_internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0d08698ae71a54684" -> null
+      - id                          = "r-rtb-01e59b1b6febd62981080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-01e59b1b6febd6298" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:291512152185:route-table/rtb-01e59b1b6febd6298" -> null
+      - id               = "rtb-01e59b1b6febd6298" -> null
+      - owner_id         = "291512152185" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0d08698ae71a54684"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "tf-lab-prod-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-public-rt"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id           = "vpc-0da2ddfa446c11bac" -> null
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-07f73462a318a6ef8" -> null
+      - route_table_id = "rtb-01e59b1b6febd6298" -> null
+      - subnet_id      = "subnet-04ac5e1cd98f787fc" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-00ba75a8345d11862" -> null
+      - route_table_id = "rtb-01e59b1b6febd6298" -> null
+      - subnet_id      = "subnet-055c44e7cfb0078e7" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group/sg-0c673b8b0eb28e74f" -> null
+      - description            = "Allow inbound HTTP 80 from Internet to ALB" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound traffic"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0c673b8b0eb28e74f" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from Internet"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "tf-lab-prod-alb-sg" -> null
+      - owner_id               = "291512152185" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "tf-lab-prod-alb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-alb-sg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                 = "vpc-0da2ddfa446c11bac" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_security_group.ec2 will be destroyed
+  - resource "aws_security_group" "ec2" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group/sg-0f9164625c944e43a" -> null
+      - description            = "Allow inbound HTTP 80 strictly from ALB Security Group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound package installation and metadata/AWS APIs"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0f9164625c944e43a" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP from ALB SG only"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0c673b8b0eb28e74f",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "tf-lab-prod-ec2-sg" -> null
+      - owner_id               = "291512152185" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "tf-lab-prod-ec2-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-ec2-sg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                 = "vpc-0da2ddfa446c11bac" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:291512152185:subnet/subnet-04ac5e1cd98f787fc" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.1.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04ac5e1cd98f787fc" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "291512152185" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "tf-lab-prod-public-us-east-1a"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-public-us-east-1a"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                         = "vpc-0da2ddfa446c11bac" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:291512152185:subnet/subnet-055c44e7cfb0078e7" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.1.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-055c44e7cfb0078e7" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "291512152185" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "tf-lab-prod-public-us-east-1b"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-public-us-east-1b"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                         = "vpc-0da2ddfa446c11bac" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:vpc/vpc-0da2ddfa446c11bac" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.1.0.0/16" -> null
+      - default_network_acl_id               = "acl-072a654fa86c838c4" -> null
+      - default_route_table_id               = "rtb-0259abc3744c6eea1" -> null
+      - default_security_group_id            = "sg-01e2b665a70573dd7" -> null
+      - dhcp_options_id                      = "dopt-049481633362e8bce" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0da2ddfa446c11bac" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0259abc3744c6eea1" -> null
+      - owner_id                             = "291512152185" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-prod-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-prod-vpc"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.alb_all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_all" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0b9d84317ac664a08" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Allow outbound traffic" -> null
+      - id                     = "sgr-0b9d84317ac664a08" -> null
+      - ip_protocol            = "-1" -> null
+      - security_group_id      = "sg-0c673b8b0eb28e74f" -> null
+      - security_group_rule_id = "sgr-0b9d84317ac664a08" -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.ec2_all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "ec2_all" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0e6bf76ee08599d1d" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Allow outbound package installation and metadata/AWS APIs" -> null
+      - id                     = "sgr-0e6bf76ee08599d1d" -> null
+      - ip_protocol            = "-1" -> null
+      - security_group_id      = "sg-0f9164625c944e43a" -> null
+      - security_group_rule_id = "sgr-0e6bf76ee08599d1d" -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-04ce51952c644946e" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from Internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-04ce51952c644946e" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-0c673b8b0eb28e74f" -> null
+      - security_group_rule_id = "sgr-04ce51952c644946e" -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-040dedacd3a7656c9" -> null
+      - description                  = "HTTP from ALB SG only" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-040dedacd3a7656c9" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0c673b8b0eb28e74f" -> null
+      - security_group_id            = "sg-0f9164625c944e43a" -> null
+      - security_group_rule_id       = "sgr-040dedacd3a7656c9" -> null
+      - tags_all                     = {
+          - "Environment" = "prod"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 21 to destroy.
+
+Changes to Outputs:
+  - active_workspace  = "prod" -> null
+  - alb_dns_name      = "tf-lab-prod-alb-763760494.us-east-1.elb.amazonaws.com" -> null
+  - alb_url           = "http://tf-lab-prod-alb-763760494.us-east-1.elb.amazonaws.com" -> null
+  - ec2_instance_ids  = [
+      - "i-0c463ed73b5d41fa8",
+      - "i-018c9fd9637cedc37",
+    ] -> null
+  - ec2_private_ips   = [
+      - "10.1.1.112",
+      - "10.1.2.96",
+    ] -> null
+  - environment       = "prod" -> null
+  - public_subnet_ids = [
+      - "subnet-04ac5e1cd98f787fc",
+      - "subnet-055c44e7cfb0078e7",
+    ] -> null
+  - vpc_id            = "vpc-0da2ddfa446c11bac" -> null
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Destroying... [id=sgr-0b9d84317ac664a08]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-07f73462a318a6ef8]
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-00ba75a8345d11862]
+module.vpc.aws_route.public_internet: Destroying... [id=r-rtb-01e59b1b6febd62981080289494]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Destroying... [id=sgr-0e6bf76ee08599d1d]
+module.alb.aws_lb_target_group_attachment.web[0]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901978600000005]
+module.alb.aws_lb_target_group_attachment.web[1]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f-20261217134901550700000004]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Destroying... [id=sgr-040dedacd3a7656c9]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-04ce51952c644946e]
+module.alb.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-prod-alb/fd9180f67867cc4a/1edf2c265cee33ba]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 2s
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Destruction complete after 2s
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Destruction complete after 2s
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Destruction complete after 2s
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 2s
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 2s
+module.vpc.aws_route.public_internet: Destruction complete after 3s
+module.vpc.aws_internet_gateway.this: Destroying... [id=igw-0d08698ae71a54684]
+module.vpc.aws_route_table.public: Destroying... [id=rtb-01e59b1b6febd6298]
+module.vpc.aws_route_table.public: Destruction complete after 1s
+module.alb.aws_lb_target_group_attachment.web[1]: Destruction complete after 6s
+module.alb.aws_lb_listener.http: Destruction complete after 6s
+module.alb.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-prod-alb/fd9180f67867cc4a]
+module.alb.aws_lb_target_group_attachment.web[0]: Destruction complete after 6s
+module.alb.aws_lb_target_group.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-prod-tg/b0b25739922f3a8f]
+module.ec2.aws_instance.web[1]: Destroying... [id=i-018c9fd9637cedc37]
+module.ec2.aws_instance.web[0]: Destroying... [id=i-0c463ed73b5d41fa8]
+module.alb.aws_lb_target_group.this: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0d08698ae71a54684, 00m10s elapsed]
+module.alb.aws_lb.this: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...r/app/tf-lab-prod-alb/fd9180f67867cc4a, 00m10s elapsed]
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-018c9fd9637cedc37, 00m10s elapsed]
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-0c463ed73b5d41fa8, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0d08698ae71a54684, 00m20s elapsed]
+module.alb.aws_lb.this: Destruction complete after 20s
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-0c463ed73b5d41fa8, 00m20s elapsed]
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-018c9fd9637cedc37, 00m20s elapsed]
+module.vpc.aws_security_group.alb: Destroying... [id=sg-0c673b8b0eb28e74f]
+module.vpc.aws_security_group.alb: Destruction complete after 2s
+module.vpc.aws_internet_gateway.this: Destruction complete after 30s
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-018c9fd9637cedc37, 00m30s elapsed]
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-0c463ed73b5d41fa8, 00m30s elapsed]
+module.ec2.aws_instance.web[0]: Destruction complete after 32s
+module.ec2.aws_instance.web[1]: Destruction complete after 33s
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-04ac5e1cd98f787fc]
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-055c44e7cfb0078e7]
+module.vpc.aws_security_group.ec2: Destroying... [id=sg-0f9164625c944e43a]
+module.vpc.aws_subnet.public[1]: Destruction complete after 2s
+module.vpc.aws_subnet.public[0]: Destruction complete after 2s
+module.vpc.aws_security_group.ec2: Destruction complete after 2s
+module.vpc.aws_vpc.this: Destroying... [id=vpc-0da2ddfa446c11bac]
+module.vpc.aws_vpc.this: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 21 destroyed.
+
+=== Destroying Workspace: dev ===
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+
+Switched to workspace "dev".
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-077143f91d4b45caf]
+module.ec2.data.aws_ami.al2023: Read complete after 2s [id=ami-0590dd8431f7aba1d]
+module.vpc.aws_security_group.ec2: Refreshing state... [id=sg-09299634df89a7e32]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-03d824f245efe565e]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0eae80015a61673ff]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-03599695cc7aba16c]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0b787381d81cb80c9]
+module.vpc.aws_security_group.alb: Refreshing state... [id=sg-0c270f99a6329f067]
+module.alb.aws_lb_target_group.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Refreshing state... [id=sgr-0f5f77e4c90d3f142]
+module.vpc.aws_route.public_internet: Refreshing state... [id=r-rtb-03599695cc7aba16c1080289494]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Refreshing state... [id=sgr-0e6e972e602ff8d30]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-0a3d90efd4f8a8c92]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Refreshing state... [id=sgr-0645c89b43d4d9b0d]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0d7effdb1a69d3e8a]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-040bc8b715ec0f0a6]
+module.ec2.aws_instance.web[1]: Refreshing state... [id=i-0f7c2abbdd026a5f4]
+module.ec2.aws_instance.web[0]: Refreshing state... [id=i-05ae8c9bf1452153f]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/4693f02e0b15ccb2/3850a323d95d5f4e]
+module.alb.aws_lb_target_group_attachment.web[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452470600000004]
+module.alb.aws_lb_target_group_attachment.web[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452905500000005]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.alb.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2" -> null
+      - arn_suffix                                                   = "app/tf-lab-dev-alb/4693f02e0b15ccb2" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "tf-lab-dev-alb-1913622490.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "tf-lab-dev-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - security_groups                                              = [
+          - "sg-0c270f99a6329f067",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-0b787381d81cb80c9",
+          - "subnet-0eae80015a61673ff",
+        ] -> null
+      - tags                                                         = {
+          - "Name" = "tf-lab-dev-alb"
+        } -> null
+      - tags_all                                                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-alb"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                                       = "vpc-077143f91d4b45caf" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-0b787381d81cb80c9" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0eae80015a61673ff" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.alb.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/4693f02e0b15ccb2/3850a323d95d5f4e" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/4693f02e0b15ccb2/3850a323d95d5f4e" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.alb.aws_lb_target_group.this will be destroyed
+  - resource "aws_lb_target_group" "this" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+      - arn_suffix                         = "targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "tf-lab-dev-tg" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "tf-lab-dev-tg"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-tg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-077143f91d4b45caf" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[0] will be destroyed
+  - resource "aws_lb_target_group_attachment" "web" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452905500000005" -> null
+      - port             = 80 -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+      - target_id        = "i-05ae8c9bf1452153f" -> null
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[1] will be destroyed
+  - resource "aws_lb_target_group_attachment" "web" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452470600000004" -> null
+      - port             = 80 -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2" -> null
+      - target_id        = "i-0f7c2abbdd026a5f4" -> null
+    }
+
+  # module.ec2.aws_instance.web[0] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-0590dd8431f7aba1d" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:instance/i-05ae8c9bf1452153f" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-05ae8c9bf1452153f" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0d5c29b0d495fed19" -> null
+      - private_dns                          = "ip-10-0-1-231.ec2.internal" -> null
+      - private_ip                           = "10.0.1.231" -> null
+      - public_dns                           = "ec2-3-88-4-246.compute-1.amazonaws.com" -> null
+      - public_ip                            = "3.88.4.246" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0b787381d81cb80c9" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-dev-web-1"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-web-1"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = "ea9856e3bcd5806def410fbd5bd26a13fca46c9d" -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-09299634df89a7e32",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:291512152185:key/f078354b-0911-4880-aa90-7b6a49b2b34d" -> null
+          - tags                  = {
+              - "Name" = "tf-lab-dev-web-1-ebs"
+            } -> null
+          - tags_all              = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "tf-lab-dev-web-1-ebs"
+              - "Owner"       = "24110321-24110267"
+              - "Project"     = "terraform-state-locking"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-05fb055950ceeafac" -> null
+          - volume_size           = 10 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.ec2.aws_instance.web[1] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-0590dd8431f7aba1d" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:instance/i-0f7c2abbdd026a5f4" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1b" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-0f7c2abbdd026a5f4" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0cb20ee24e962772d" -> null
+      - private_dns                          = "ip-10-0-2-114.ec2.internal" -> null
+      - private_ip                           = "10.0.2.114" -> null
+      - public_dns                           = "ec2-44-192-97-160.compute-1.amazonaws.com" -> null
+      - public_ip                            = "44.192.97.160" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0eae80015a61673ff" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-dev-web-2"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-web-2"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = "c454d06ac7f59ca2756589b42d6114900b8d34d4" -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-09299634df89a7e32",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:291512152185:key/f078354b-0911-4880-aa90-7b6a49b2b34d" -> null
+          - tags                  = {
+              - "Name" = "tf-lab-dev-web-2-ebs"
+            } -> null
+          - tags_all              = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "tf-lab-dev-web-2-ebs"
+              - "Owner"       = "24110321-24110267"
+              - "Project"     = "terraform-state-locking"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-056a09ccec03985af" -> null
+          - volume_size           = 10 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:291512152185:internet-gateway/igw-03d824f245efe565e" -> null
+      - id       = "igw-03d824f245efe565e" -> null
+      - owner_id = "291512152185" -> null
+      - tags     = {
+          - "Name" = "tf-lab-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-igw"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id   = "vpc-077143f91d4b45caf" -> null
+    }
+
+  # module.vpc.aws_route.public_internet will be destroyed
+  - resource "aws_route" "public_internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-03d824f245efe565e" -> null
+      - id                          = "r-rtb-03599695cc7aba16c1080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-03599695cc7aba16c" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:291512152185:route-table/rtb-03599695cc7aba16c" -> null
+      - id               = "rtb-03599695cc7aba16c" -> null
+      - owner_id         = "291512152185" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-03d824f245efe565e"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "tf-lab-dev-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-public-rt"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id           = "vpc-077143f91d4b45caf" -> null
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-040bc8b715ec0f0a6" -> null
+      - route_table_id = "rtb-03599695cc7aba16c" -> null
+      - subnet_id      = "subnet-0b787381d81cb80c9" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0d7effdb1a69d3e8a" -> null
+      - route_table_id = "rtb-03599695cc7aba16c" -> null
+      - subnet_id      = "subnet-0eae80015a61673ff" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group/sg-0c270f99a6329f067" -> null
+      - description            = "Allow inbound HTTP 80 from Internet to ALB" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound traffic"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0c270f99a6329f067" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from Internet"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "tf-lab-dev-alb-sg" -> null
+      - owner_id               = "291512152185" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "tf-lab-dev-alb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-alb-sg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                 = "vpc-077143f91d4b45caf" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_security_group.ec2 will be destroyed
+  - resource "aws_security_group" "ec2" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group/sg-09299634df89a7e32" -> null
+      - description            = "Allow inbound HTTP 80 strictly from ALB Security Group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound package installation and metadata/AWS APIs"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-09299634df89a7e32" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP from ALB SG only"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0c270f99a6329f067",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "tf-lab-dev-ec2-sg" -> null
+      - owner_id               = "291512152185" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "tf-lab-dev-ec2-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-ec2-sg"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                 = "vpc-077143f91d4b45caf" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:291512152185:subnet/subnet-0b787381d81cb80c9" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0b787381d81cb80c9" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "291512152185" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "tf-lab-dev-public-us-east-1a"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-public-us-east-1a"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                         = "vpc-077143f91d4b45caf" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:291512152185:subnet/subnet-0eae80015a61673ff" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0eae80015a61673ff" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "291512152185" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "tf-lab-dev-public-us-east-1b"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-public-us-east-1b"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - vpc_id                                         = "vpc-077143f91d4b45caf" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:291512152185:vpc/vpc-077143f91d4b45caf" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-04f648a5d38e74f6c" -> null
+      - default_route_table_id               = "rtb-0607a22de61bff668" -> null
+      - default_security_group_id            = "sg-02b114ca2c9b7947b" -> null
+      - dhcp_options_id                      = "dopt-049481633362e8bce" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-077143f91d4b45caf" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0607a22de61bff668" -> null
+      - owner_id                             = "291512152185" -> null
+      - tags                                 = {
+          - "Name" = "tf-lab-dev-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "tf-lab-dev-vpc"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.alb_all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_all" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0e6e972e602ff8d30" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Allow outbound traffic" -> null
+      - id                     = "sgr-0e6e972e602ff8d30" -> null
+      - ip_protocol            = "-1" -> null
+      - security_group_id      = "sg-0c270f99a6329f067" -> null
+      - security_group_rule_id = "sgr-0e6e972e602ff8d30" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.ec2_all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "ec2_all" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0f5f77e4c90d3f142" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Allow outbound package installation and metadata/AWS APIs" -> null
+      - id                     = "sgr-0f5f77e4c90d3f142" -> null
+      - ip_protocol            = "-1" -> null
+      - security_group_id      = "sg-09299634df89a7e32" -> null
+      - security_group_rule_id = "sgr-0f5f77e4c90d3f142" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0a3d90efd4f8a8c92" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from Internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0a3d90efd4f8a8c92" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-0c270f99a6329f067" -> null
+      - security_group_rule_id = "sgr-0a3d90efd4f8a8c92" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:291512152185:security-group-rule/sgr-0645c89b43d4d9b0d" -> null
+      - description                  = "HTTP from ALB SG only" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-0645c89b43d4d9b0d" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0c270f99a6329f067" -> null
+      - security_group_id            = "sg-09299634df89a7e32" -> null
+      - security_group_rule_id       = "sgr-0645c89b43d4d9b0d" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "24110321-24110267"
+          - "Project"     = "terraform-state-locking"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 21 to destroy.
+
+Changes to Outputs:
+  - active_workspace  = "dev" -> null
+  - alb_dns_name      = "tf-lab-dev-alb-1913622490.us-east-1.elb.amazonaws.com" -> null
+  - alb_url           = "http://tf-lab-dev-alb-1913622490.us-east-1.elb.amazonaws.com" -> null
+  - ec2_instance_ids  = [
+      - "i-05ae8c9bf1452153f",
+      - "i-0f7c2abbdd026a5f4",
+    ] -> null
+  - ec2_private_ips   = [
+      - "10.0.1.231",
+      - "10.0.2.114",
+    ] -> null
+  - environment       = "dev" -> null
+  - public_subnet_ids = [
+      - "subnet-0b787381d81cb80c9",
+      - "subnet-0eae80015a61673ff",
+    ] -> null
+  - vpc_id            = "vpc-077143f91d4b45caf" -> null
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Destroying... [id=sgr-0e6e972e602ff8d30]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-0a3d90efd4f8a8c92]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-040bc8b715ec0f0a6]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Destroying... [id=sgr-0f5f77e4c90d3f142]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Destroying... [id=sgr-0645c89b43d4d9b0d]
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0d7effdb1a69d3e8a]
+module.alb.aws_lb_target_group_attachment.web[1]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452470600000004]
+module.vpc.aws_route.public_internet: Destroying... [id=r-rtb-03599695cc7aba16c1080289494]
+module.alb.aws_lb_target_group_attachment.web[0]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2-20261217134452905500000005]
+module.alb.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/4693f02e0b15ccb2/3850a323d95d5f4e]
+module.alb.aws_lb_target_group_attachment.web[0]: Destruction complete after 2s
+module.alb.aws_lb_target_group_attachment.web[1]: Destruction complete after 2s
+module.ec2.aws_instance.web[0]: Destroying... [id=i-05ae8c9bf1452153f]
+module.ec2.aws_instance.web[1]: Destroying... [id=i-0f7c2abbdd026a5f4]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Destruction complete after 2s
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 2s
+module.alb.aws_lb_listener.http: Destruction complete after 2s
+module.alb.aws_lb_target_group.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/42e6e9f967bf3eb2]
+module.alb.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/4693f02e0b15ccb2]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Destruction complete after 2s
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Destruction complete after 2s
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 2s
+module.alb.aws_lb_target_group.this: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 2s
+module.vpc.aws_route.public_internet: Destruction complete after 2s
+module.vpc.aws_internet_gateway.this: Destroying... [id=igw-03d824f245efe565e]
+module.vpc.aws_route_table.public: Destroying... [id=rtb-03599695cc7aba16c]
+module.vpc.aws_route_table.public: Destruction complete after 2s
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-05ae8c9bf1452153f, 00m10s elapsed]
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-0f7c2abbdd026a5f4, 00m10s elapsed]
+module.alb.aws_lb.this: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...er/app/tf-lab-dev-alb/4693f02e0b15ccb2, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-03d824f245efe565e, 00m10s elapsed]
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-05ae8c9bf1452153f, 00m20s elapsed]
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-0f7c2abbdd026a5f4, 00m20s elapsed]
+module.alb.aws_lb.this: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...er/app/tf-lab-dev-alb/4693f02e0b15ccb2, 00m20s elapsed]
+module.alb.aws_lb.this: Destruction complete after 20s
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-03d824f245efe565e, 00m20s elapsed]
+module.vpc.aws_internet_gateway.this: Destruction complete after 22s
+module.vpc.aws_security_group.alb: Destroying... [id=sg-0c270f99a6329f067]
+module.vpc.aws_security_group.alb: Destruction complete after 1s
+module.ec2.aws_instance.web[0]: Still destroying... [id=i-05ae8c9bf1452153f, 00m30s elapsed]
+module.ec2.aws_instance.web[1]: Still destroying... [id=i-0f7c2abbdd026a5f4, 00m30s elapsed]
+module.ec2.aws_instance.web[0]: Destruction complete after 31s
+module.ec2.aws_instance.web[1]: Destruction complete after 31s
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-0b787381d81cb80c9]
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-0eae80015a61673ff]
+module.vpc.aws_security_group.ec2: Destroying... [id=sg-09299634df89a7e32]
+module.vpc.aws_subnet.public[1]: Destruction complete after 2s
+module.vpc.aws_subnet.public[0]: Destruction complete after 2s
+module.vpc.aws_security_group.ec2: Destruction complete after 2s
+module.vpc.aws_vpc.this: Destroying... [id=vpc-077143f91d4b45caf]
+module.vpc.aws_vpc.this: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 21 destroyed.
+
+Cleanup complete! S3 bucket (tf-state-tai) and DynamoDB table (tf-locks) remain intact.
+Thu Dec 17 09:10:26 PM +07 2026

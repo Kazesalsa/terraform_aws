@@ -1,0 +1,113 @@
+=== Developer 2 Concurrent State Lock Test (Workspace: dev) ===
+{
+    "UserId": "AROAUHX32OB4RX45HVTD5:user5765900=24110321@student.hcmute.edu.vn",
+    "Account": "291512152185",
+    "Arn": "arn:aws:sts::291512152185:assumed-role/voclabs/user5765900=24110321@student.hcmute.edu.vn"
+}
+Thu Dec 17 09:04:51 PM +07 2026
+
+=== 1. Active Lock Item in DynamoDB Table (tf-locks) ===
+{
+    "Items": [
+        {
+            "Digest": {
+                "S": "ef56b38174cdd1635c926746724c3a84"
+            },
+            "LockID": {
+                "S": "tf-state-tai/env:/dev/terraform.tfstate-md5"
+            }
+        },
+        {
+            "LockID": {
+                "S": "tf-state-tai/env:/dev/terraform.tfstate"
+            },
+            "Info": {
+                "S": "{\"ID\":\"5a5d052c-8497-971b-78ef-75436ce7bca8\",\"Operation\":\"OperationTypeApply\",\"Info\":\"\",\"Who\":\"tan_tai@archlinux\",\"Version\":\"1.15.9\",\"Created\":\"2026-12-17T14:04:39.163158622Z\",\"Path\":\"tf-state-tai/env:/dev/terraform.tfstate\"}"
+            }
+        },
+        {
+            "Digest": {
+                "S": "f7c462a6af2ae38a5a677b50299b7ab4"
+            },
+            "LockID": {
+                "S": "tf-state-tai/env:/prod/terraform.tfstate-md5"
+            }
+        }
+    ],
+    "Count": 3,
+    "ScannedCount": 3,
+    "ConsumedCapacity": null
+}
+
+=== 2. Initializing Second Working Copy (/tmp/tf-peer-dev2/infra) ===
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+- alb in ../modules/alb
+- vpc in ../modules/vpc
+- ec2 in ../modules/ec2
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+
+
+
+Warning: Deprecated Parameter
+
+  on backend.tf line 6, in terraform:
+   6:     dynamodb_table = "tf-locks"
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+
+Switched to workspace "dev".
+
+=== 3. Running Concurrent 'terraform plan' (Expected: Error acquiring the state lock) ===
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+
+Error: Error acquiring the state lock
+
+Error message: operation error DynamoDB: PutItem, https response error
+StatusCode: 400, RequestID:
+RI36DCH7B9CQ3FK3CHQB7O5S97VV4KQNSO5AEMVJF66Q9ASUAAJG,
+ConditionalCheckFailedException: The conditional request failed
+Lock Info:
+  ID:        5a5d052c-8497-971b-78ef-75436ce7bca8
+  Path:      tf-state-tai/env:/dev/terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       tan_tai@archlinux
+  Version:   1.15.9
+  Created:   2026-12-17 14:04:39.163158622 +0000 UTC
+  Info:      
+
+
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"
+flag, but this is not recommended.
+
+Terraform exited with code: 1 (non-zero confirms DynamoDB lock blocked concurrent run)

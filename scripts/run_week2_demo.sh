@@ -105,6 +105,7 @@ deploy_all() {
     echo "Remember to run './scripts/run_week2_demo.sh cleanup' when finished!"
     echo "=================================================================="
   } 2>&1 | tee "$log_file"
+  sed -i -r 's/\x1B\[[0-9;]*[mK]//g; s/\r//g' "$log_file"
 }
 
 cleanup_all() {
@@ -127,6 +128,7 @@ cleanup_all() {
     echo "Cleanup complete! S3 bucket (tf-state-tai) and DynamoDB table (tf-locks) remain intact."
     date
   } 2>&1 | tee "$log_file"
+  sed -i -r 's/\x1B\[[0-9;]*[mK]//g; s/\r//g' "$log_file"
 }
 
 case "$MODE" in

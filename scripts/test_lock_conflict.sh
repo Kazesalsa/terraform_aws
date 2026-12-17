@@ -27,10 +27,11 @@ mkdir -p "$PEER_DIR"
 cp -r "$ROOT_DIR/modules" "$ROOT_DIR/infra" "$PEER_DIR/"
 rm -rf "$PEER_DIR/infra/.terraform"
 
+TARGET_WS="${1:-dev}"
 LOG_FILE="$EVIDENCE_DIR/dynamodb_lock_test.log"
 
 {
-  echo "=== Developer 2 Concurrent State Lock Test ==="
+  echo "=== Developer 2 Concurrent State Lock Test (Workspace: $TARGET_WS) ==="
   aws sts get-caller-identity
   date
 
@@ -42,7 +43,7 @@ LOG_FILE="$EVIDENCE_DIR/dynamodb_lock_test.log"
   echo "=== 2. Initializing Second Working Copy ($PEER_DIR/infra) ==="
   cd "$PEER_DIR/infra"
   terraform init -no-color
-  terraform workspace select dev -no-color
+  terraform workspace select "$TARGET_WS" -no-color
 
   echo ""
   echo "=== 3. Running Concurrent 'terraform plan' (Expected: Error acquiring the state lock) ==="
