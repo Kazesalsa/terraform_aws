@@ -9,9 +9,9 @@
 ---
 
 ## 1. Mục tiêu đề tài
-- Triển khai hạ tầng AWS theo mô hình **Infrastructure as Code (IaC)** với **Terraform** chia module tái sử dụng (`vpc`, `ec2`, `alb`, `monitoring`).
-- Thiết lập **Remote State trên Amazon S3** (bật Versioning, mã hóa AES-256, chặn truy cập công khai) kết hợp **State Locking bằng Amazon DynamoDB (`LockID`)**.
-- Làm việc nhóm 2 người đồng bộ trên cùng một Remote State, hỗ trợ đa môi trường với **Terraform Workspaces (`dev` / `prod`)**, kiểm thử khóa đồng thời và so sánh **Terraform vs. AWS CloudFormation**.
+- Triển khai hạ tầng AWS theo mô hình **Infrastructure as Code (IaC)** với **Terraform** chia module tái sử dụng (`vpc`, `ec2`, `alb`).
+- Thiết lập **Remote State trên Amazon S3 (`tf-state-tai`)** (Versioning, mã hóa AES-256, chặn truy cập công khai) kết hợp **State Locking bằng Amazon DynamoDB (`tf-locks`, khóa `LockID`)**.
+- Làm việc nhóm 2 người đồng bộ trên cùng một Remote State, phân tách môi trường với **Terraform Workspaces (`dev` / `prod`)**, kiểm thử khóa đồng thời và so sánh **Terraform vs. AWS CloudFormation**.
 
 ---
 
@@ -25,22 +25,31 @@
 ## 3. Cấu trúc thư mục dự án
 ```text
 terraform-aws-state-locking/
-├── bootstrap/                 # Tuần 1: Tạo S3 Bucket (State) + DynamoDB Table (LockID)
+├── bootstrap/                 # Tuần 1: Tạo S3 Bucket (tf-state-tai) + DynamoDB Table (tf-locks)
+│   ├── create_bucket.sh
 │   ├── versions.tf
 │   ├── providers.tf
 │   ├── variables.tf
 │   ├── main.tf
 │   └── outputs.tf
-├── modules/                   # Tuần 2-3: Các Terraform modules tái sử dụng
+├── modules/                   # Tuần 2: Các Terraform modules cốt lõi
 │   ├── vpc/                   # VPC, 2 Public Subnets (2 AZ), IGW, Route Table, Security Groups
-│   ├── ec2/                   # EC2 Web Servers (t3.micro/t3.small, user_data demo)
-│   └── alb/                   # Application Load Balancer, Target Group, Listener HTTP :80
-├── infra/                     # Tuần 2-3: Cấu hình chính gọi modules + backend S3/DynamoDB + dev/prod workspaces
-├── docs/                      # Sơ đồ kiến trúc (png, drawio) và tài liệu báo cáo
-│   ├── architecture-diagram.png
-│   └── architecture-diagram.drawio
+│   ├── ec2/                   # EC2 Web Servers (AL2023, LabInstanceProfile, gp3, user_data.tftpl)
+│   └── alb/                   # Application Load Balancer, Target Group (/health), Listener :80
+├── infra/                     # Tuần 2: Root stack nối S3/DynamoDB backend + dev/prod workspaces
+│   ├── versions.tf
+│   ├── backend.tf
+│   ├── providers.tf
+│   ├── variables.tf
+│   ├── main.tf
+│   └── outputs.tf
+├── scripts/                   # Script tự động triển khai, kiểm thử khóa DynamoDB & dọn tài nguyên
+│   ├── run_week2_demo.sh
+│   └── test_lock_conflict.sh
+├── docs/                      # Sơ đồ kiến trúc & bản nháp báo cáo tuần
 ├── evidence/                  # Bằng chứng triển khai theo từng tuần (ảnh chụp, log CLI)
-│   └── week-1/
+│   ├── week-1/
+│   └── week-2/
 ├── .gitignore                 # Chặn .terraform/, *.tfstate*, *.tfvars, credentials
 └── README.md
 ```
@@ -48,45 +57,46 @@ terraform-aws-state-locking/
 ---
 
 ## 4. Quy ước & Tuân thủ AWS Academy Learner Lab
-- **Region:** Chỉ sử dụng `us-east-1` (N. Virginia).
-- **IAM:** Chỉ sử dụng `LabRole` / `LabInstanceProfile` có sẵn (không tạo IAM User/Role mới).
-- **Tags bắt buộc (áp dụng tự động qua `default_tags`):**
-  - `Project = "terraform-state-locking"`
-  - `Owner = "24110321-24110267"`
-  - `Environment = "bootstrap" | "dev" | "prod"`
-  - `ManagedBy = "Terraform"`
-- **Bảo mật Credentials:** Mỗi phiên Learner Lab (4 tiếng), lấy credentials tạm từ **AWS Details → AWS CLI** và dán trực tiếp vào `~/.aws/credentials` trên máy cá nhân. **Tuyệt đối không commit credentials hoặc file `.tfstate` lên Git.**
+- **Region:** `us-east-1` (N. Virginia).
+- **IAM:** Sử dụng `LabRole` / `LabInstanceProfile` có sẵn (không tạo IAM User/Role mới).
+- **Tags bắt buộc (`default_tags`):** `Project = "terraform-state-locking"`, `Owner = "24110321-24110267"`, `Environment = "bootstrap" | "dev" | "prod"`, `ManagedBy = "Terraform"`.
+- **Bảo mật Credentials:** Cập nhật credentials tạm mỗi phiên 4 giờ tại `~/.aws/credentials`. Tuyệt đối không commit credentials hoặc file `.tfstate` lên Git.
 
 ---
 
-## 5. Hướng dẫn chạy Tuần 1 (`bootstrap/`)
+## 5. Hướng dẫn chạy nhanh
 
-### Bước 1: Kiểm tra kết nối AWS Learner Lab
-```bash
-terraform -v && aws --version
-aws sts get-caller-identity && aws configure get region && date
-```
-
-### Bước 2: Khởi tạo S3 Bucket & DynamoDB Table
+### Tuần 1 — Khởi tạo Backend (`bootstrap/`)
 ```bash
 cd bootstrap
-./create_bucket.sh      # Tạo & gắn tag cho S3 bucket qua AWS CLI (tránh lỗi SCP GetBucketObjectLockConfiguration)
+./create_bucket.sh
 terraform init
-terraform validate
+terraform apply
+```
+
+### Tuần 2 — Triển khai Modules & Workspaces (`infra/`)
+```bash
+# Cách 1: Chạy tự động triển khai & kiểm thử cả 2 workspace dev + prod (ghi log vào evidence/week-2/)
+./scripts/run_week2_demo.sh deploy
+
+# Cách 2: Chạy từng bước thủ công
+cd infra
+terraform init
+terraform workspace select -or-create=true dev
+terraform plan
+terraform apply
+
+terraform workspace select -or-create=true prod
 terraform plan
 terraform apply
 ```
 
-> **Ghi chú kỹ thuật thực tế trên AWS Learner Lab:** AWS Academy áp dụng Organization SCP chặn quyền `s3:GetBucketObjectLockConfiguration`, trong khi resource `aws_s3_bucket` của Terraform tự động gọi API này lúc đọc trạng thái. Do đó nhóm tạo & gắn tag bucket gốc bằng AWS CLI (`bootstrap/create_bucket.sh`), sau đó dùng `data "aws_s3_bucket"` trong Terraform để quản lý **Versioning**, **Encryption (AES-256)**, **Block Public Access** và bảng **DynamoDB (`LockID`)**.
+### Kiểm thử khóa đồng thời DynamoDB (`tf-locks`)
+1. **Terminal 1:** `cd infra && terraform workspace select dev && terraform apply -var="project_name=terraform-state-locking-test"` *(dừng ở dòng hỏi `Enter a value:` để giữ lock)*.
+2. **Terminal 2:** chạy `./scripts/test_lock_conflict.sh` *(sẽ quét bảng `tf-locks` thấy `LockID` đang giữ khóa và ghi nhận lỗi `Error acquiring the state lock` vào `evidence/week-2/dynamodb_lock_test.log`)*.
+3. Quay lại **Terminal 1** gõ `no` để nhả khóa.
 
-### Bước 3: Kiểm tra lại trên AWS CLI / AWS CloudShell
+### Dọn dẹp tài nguyên cuối phiên Lab
 ```bash
-aws s3 ls
-aws s3api get-bucket-versioning --bucket tf-state-tai
-aws s3api get-bucket-encryption --bucket tf-state-tai
-aws s3api get-public-access-block --bucket tf-state-tai
-aws s3api get-bucket-tagging --bucket tf-state-tai
-aws dynamodb describe-table --table-name tf-locks --query "Table.{Name:TableName,Status:TableStatus,KeySchema:KeySchema,Billing:BillingModeSummary.BillingMode}"
+./scripts/run_week2_demo.sh cleanup
 ```
-
-> **Lưu ý:** Giữ nguyên S3 Bucket và DynamoDB Table sau khi chạy `bootstrap/` để dùng làm Remote Backend cho Tuần 2–4. Các tài nguyên hạ tầng trong `infra/` (VPC/ALB/EC2) sẽ luôn được dọn bằng `terraform destroy` sau mỗi buổi thực hành.
