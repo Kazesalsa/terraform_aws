@@ -46,7 +46,10 @@ terraform-aws-state-locking/
 ├── scripts/                   # Script tự động triển khai, kiểm thử khóa DynamoDB & dọn tài nguyên
 │   ├── run_week2_demo.sh
 │   └── test_lock_conflict.sh
-├── docs/                      # Sơ đồ kiến trúc & bản nháp báo cáo tuần
+├── docs/                      # Sơ đồ kiến trúc, so sánh IaC & bản nháp báo cáo tuần
+│   ├── architecture-diagram.drawio
+│   ├── architecture-diagram.png
+│   └── terraform-vs-cloudformation.md
 ├── evidence/                  # Bằng chứng triển khai theo từng tuần (ảnh chụp, log CLI)
 │   ├── week-1/
 │   └── week-2/

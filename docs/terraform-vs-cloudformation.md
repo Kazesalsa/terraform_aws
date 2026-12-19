@@ -25,6 +25,30 @@ Terraform sử dụng ngôn ngữ khai báo HCL hướng tài nguyên với cú 
 
 AWS CloudFormation khai báo hạ tầng bằng file mẫu YAML hoặc JSON theo các mục cố định (Parameters, Mappings, Resources, Outputs) kèm các hàm nội tại như Ref, Fn::GetAtt, Fn::Sub. Khi hệ thống lớn cần tách nhỏ, CloudFormation dùng Nested Stacks (phải đẩy template con lên S3 trước rồi gọi lại từ Stack cha), nên thao tác chỉnh sửa cục bộ thường dài hơn so với gọi module trực tiếp trong Terraform.
 
+Ví dụ đối chiếu nhanh khi khai báo một VPC kèm tag môi trường:
+
+```hcl
+# Terraform (HCL)
+resource "aws_vpc" "this" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_hostnames = true
+  tags = { Name = "${var.project_prefix}-${terraform.workspace}-vpc" }
+}
+```
+
+```yaml
+# AWS CloudFormation (YAML)
+Resources:
+  AppVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectPrefix}-${Environment}-vpc"
+```
+
 ### 2.2. Cơ chế quản lý trạng thái (State Management)
 
 Điểm khác biệt cốt lõi nhất giữa hai công cụ nằm ở cách quản lý state:
