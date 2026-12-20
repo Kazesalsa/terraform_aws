@@ -4,6 +4,7 @@
 # .tfstate files (NEVER commit state to Git!)
 *.tfstate
 *.tfstate.*
+*.tfplan
 
 # Crash log files
 crash.log
