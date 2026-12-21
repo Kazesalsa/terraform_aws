@@ -27,3 +27,9 @@ variable "iam_instance_profile" {
   type        = string
   default     = "LabInstanceProfile"
 }
+
+variable "enable_monitoring" {
+  description = "Create a CloudWatch dashboard for the active lab environment"
+  type        = bool
+  default     = false
+}
