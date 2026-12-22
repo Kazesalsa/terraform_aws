@@ -49,3 +49,61 @@ resource "aws_cloudwatch_dashboard" "lab" {
     ]
   })
 }
+
+resource "aws_cloudwatch_metric_alarm" "ec2_high_cpu" {
+  count = var.enable_monitoring ? local.cfg.instance_count : 0
+
+  alarm_name          = "${local.name_prefix}-ec2-web-${count.index + 1}-high-cpu"
+  alarm_description   = "Alert when EC2 CPU utilization exceeds 80 percent"
+  namespace           = "AWS/EC2"
+  metric_name         = "CPUUtilization"
+  statistic           = "Average"
+  period              = 300
+  evaluation_periods  = 2
+  threshold           = 80
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+
+  dimensions = {
+    InstanceId = module.ec2.instance_ids[count.index]
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "alb_unhealthy_hosts" {
+  count = var.enable_monitoring ? 1 : 0
+
+  alarm_name          = "${local.name_prefix}-alb-unhealthy-hosts"
+  alarm_description   = "Alert when one or more ALB targets become unhealthy"
+  namespace           = "AWS/ApplicationELB"
+  metric_name         = "UnHealthyHostCount"
+  statistic           = "Maximum"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+
+  dimensions = {
+    TargetGroup  = module.alb.target_group_arn_suffix
+    LoadBalancer = module.alb.alb_arn_suffix
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "alb_5xx_errors" {
+  count = var.enable_monitoring ? 1 : 0
+
+  alarm_name          = "${local.name_prefix}-alb-elb-5xx"
+  alarm_description   = "Alert when ALB returns HTTP 5XX errors"
+  namespace           = "AWS/ApplicationELB"
+  metric_name         = "HTTPCode_ELB_5XX_Count"
+  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 1
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+
+  dimensions = {
+    LoadBalancer = module.alb.alb_arn_suffix
+  }
+}
