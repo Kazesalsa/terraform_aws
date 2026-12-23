@@ -1,0 +1,22 @@
+Read-only Learner Lab check recorded from the Vocareum terminal.
+
+2026-12-23 06:25:20 UTC
+Region: us-east-1
+$ aws sts get-caller-identity --region us-east-1 --query Account --output text
+036136800740
+
+2026-12-23 06:25:41 UTC
+Region: us-east-1
+$ aws s3api head-bucket --bucket tf-state-tai --expected-bucket-owner 291512152185 --region us-east-1
+An error occurred (403) when calling the HeadBucket operation: Forbidden
+head-bucket exit=254
+
+Expected backend account from the week 2 report: 291512152185.
+The week 3 test resources were not deployed in this preliminary session.
+
+2026-12-23 06:47:47 UTC — check repeated with the AWS Details CLI credentials
+Official Learner Lab account: 679611344929
+Default Vocareum terminal identity without AWS Details credentials: 036136800740
+Region: us-east-1
+$ aws s3api head-bucket --bucket tf-state-tai --expected-bucket-owner 291512152185 --region us-east-1
+An error occurred (403) when calling the HeadBucket operation: Forbidden

@@ -1,0 +1,26 @@
+Week 3 personal Learner Lab — selected results transcribed from saved CLI screenshots.
+Account: 679611344929
+Region: us-east-1
+Workspace: dev
+Start: 2026-12-23 06:47:49 UTC
+S3: tf-week3-679611344929-064749
+DynamoDB: tf-week3-locks-064749
+
+Terraform validate passed in both bootstrap and infra.
+Bootstrap apply: 4 added, 0 changed, 0 destroyed.
+Infrastructure apply: 22 added, 0 changed, 0 destroyed.
+
+2026-12-23 06:51:48 UTC — security checks
+Both EC2 instances required IMDSv2, used encrypted EBS volumes and were in us-east-1a/us-east-1b.
+The EC2 ingress rule referenced the ALB security group.
+S3 versioning: Enabled. Default encryption: AES256. All four public access blocks: true.
+
+2026-12-23 06:51:54 UTC — refresh-only plan
+Note: Objects have changed outside of Terraform
+EC2 Name: tf-w3-064749-dev-web-1 -> tf-w3-064749-dev-web-1-week3-drift
+The first automation stopped at its post-restore assertion because the refresh plan still contained a security group difference.
+
+2026-12-23 06:52:16 UTC — cleanup started
+Infrastructure destroy: 22 destroyed. Verified infra state is empty.
+Bootstrap destroy: 4 destroyed. Personal state bucket deleted.
+RUN_EXIT=1 CLEANUP_EXIT=0
