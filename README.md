@@ -25,6 +25,8 @@
 ## 3. Cấu trúc thư mục dự án
 ```text
 terraform-aws-state-locking/
+├── .github/workflows/         # Tuần 3: GitHub Actions tự động chạy terraform fmt & validate
+│   └── terraform-checks.yml
 ├── bootstrap/                 # Tuần 1: Tạo S3 Bucket (tf-state-tai) + DynamoDB Table (tf-locks)
 │   ├── create_bucket.sh
 │   ├── versions.tf
@@ -36,12 +38,13 @@ terraform-aws-state-locking/
 │   ├── vpc/                   # VPC, 2 Public Subnets (2 AZ), IGW, Route Table, Security Groups
 │   ├── ec2/                   # EC2 Web Servers (AL2023, LabInstanceProfile, gp3, user_data.tftpl)
 │   └── alb/                   # Application Load Balancer, Target Group (/health), Listener :80
-├── infra/                     # Tuần 2: Root stack nối S3/DynamoDB backend + dev/prod workspaces
+├── infra/                     # Tuần 2–3: Root stack nối S3/DynamoDB backend, workspaces & CloudWatch
 │   ├── versions.tf
 │   ├── backend.tf
 │   ├── providers.tf
 │   ├── variables.tf
 │   ├── main.tf
+│   ├── monitoring.tf          # CloudWatch Dashboard + Metric Alarms (EC2 CPU, ALB UnHealthy, 5XX)
 │   └── outputs.tf
 ├── scripts/                   # Script tự động triển khai, kiểm thử khóa DynamoDB & dọn tài nguyên
 │   ├── run_week2_demo.sh
@@ -52,7 +55,8 @@ terraform-aws-state-locking/
 │   └── terraform-vs-cloudformation.md
 ├── evidence/                  # Bằng chứng triển khai theo từng tuần (ảnh chụp, log CLI)
 │   ├── week-1/
-│   └── week-2/
+│   ├── week-2/
+│   └── week-3/
 ├── .gitignore                 # Chặn .terraform/, *.tfstate*, *.tfvars, credentials
 └── README.md
 ```

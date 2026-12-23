@@ -1,0 +1,1256 @@
+=== 1. AWS Learner Lab Identity & Time ===
+{
+    "UserId": "AROAUHX32OB4RX45HVTD5:user5765900=24110321@student.hcmute.edu.vn",
+    "Account": "291512152185",
+    "Arn": "arn:aws:sts::291512152185:assumed-role/voclabs/user5765900=24110321@student.hcmute.edu.vn"
+}
+Region: us-east-1
+Wed Dec 23 05:37:00 PM +07 2026
+Wed Dec 23 10:37:00 AM UTC 2026
+
+=== 2. Deploying Workspace dev with CloudWatch Dashboard & Alarms ===
+╷
+│ Warning: Deprecated Parameter
+│ 
+│ The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+│ instead.
+╵
+
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.ec2.data.aws_ami.al2023: Read complete after 2s [id=ami-02b71b5edb3df9408]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_dashboard.lab[0] will be created
+  + resource "aws_cloudwatch_dashboard" "lab" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "tf-lab-dev-monitoring"
+      + id             = (known after apply)
+    }
+
+  # aws_cloudwatch_metric_alarm.alb_5xx_errors[0] will be created
+  + resource "aws_cloudwatch_metric_alarm" "alb_5xx_errors" {
+      + actions_enabled                       = true
+      + alarm_description                     = "Alert when ALB returns HTTP 5XX errors"
+      + alarm_name                            = "tf-lab-dev-alb-elb-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_ELB_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0] will be created
+  + resource "aws_cloudwatch_metric_alarm" "alb_unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_description                     = "Alert when one or more ALB targets become unhealthy"
+      + alarm_name                            = "tf-lab-dev-alb-unhealthy-hosts"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.ec2_high_cpu[0] will be created
+  + resource "aws_cloudwatch_metric_alarm" "ec2_high_cpu" {
+      + actions_enabled                       = true
+      + alarm_description                     = "Alert when EC2 CPU utilization exceeds 80 percent"
+      + alarm_name                            = "tf-lab-dev-ec2-web-1-high-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 300
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.ec2_high_cpu[1] will be created
+  + resource "aws_cloudwatch_metric_alarm" "ec2_high_cpu" {
+      + actions_enabled                       = true
+      + alarm_description                     = "Alert when EC2 CPU utilization exceeds 80 percent"
+      + alarm_name                            = "tf-lab-dev-ec2-web-2-high-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 300
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.alb.aws_lb.this will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "tf-lab-dev-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Name" = "tf-lab-dev-alb"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-alb"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.this will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "tf-lab-dev-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "tf-lab-dev-tg"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-tg"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[0] will be created
+  + resource "aws_lb_target_group_attachment" "web" {
+      + id               = (known after apply)
+      + port             = 80
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group_attachment.web[1] will be created
+  + resource "aws_lb_target_group_attachment" "web" {
+      + id               = (known after apply)
+      + port             = 80
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # module.ec2.aws_instance.web[0] will be created
+  + resource "aws_instance" "web" {
+      + ami                                  = "ami-02b71b5edb3df9408"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "tf-lab-dev-web-1"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-web-1"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "ea9856e3bcd5806def410fbd5bd26a13fca46c9d"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags                  = {
+              + "Name" = "tf-lab-dev-web-1-ebs"
+            }
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+    }
+
+  # module.ec2.aws_instance.web[1] will be created
+  + resource "aws_instance" "web" {
+      + ami                                  = "ami-02b71b5edb3df9408"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "tf-lab-dev-web-2"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-web-2"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "c454d06ac7f59ca2756589b42d6114900b8d34d4"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags                  = {
+              + "Name" = "tf-lab-dev-web-2-ebs"
+            }
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+    }
+
+  # module.vpc.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "Name" = "tf-lab-dev-igw"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-igw"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_route.public_internet will be created
+  + resource "aws_route" "public_internet" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "tf-lab-dev-public-rt"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-public-rt"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Allow inbound HTTP 80 from Internet to ALB"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "tf-lab-dev-alb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "tf-lab-dev-alb-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-alb-sg"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_security_group.ec2 will be created
+  + resource "aws_security_group" "ec2" {
+      + arn                    = (known after apply)
+      + description            = "Allow inbound HTTP 80 strictly from ALB Security Group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "tf-lab-dev-ec2-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "tf-lab-dev-ec2-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-ec2-sg"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "tf-lab-dev-public-us-east-1a"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-public-us-east-1a"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "tf-lab-dev-public-us-east-1b"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-public-us-east-1b"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "Name" = "tf-lab-dev-vpc"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "tf-lab-dev-vpc"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.alb_all will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow outbound traffic"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+    }
+
+  # module.vpc.aws_vpc_security_group_egress_rule.ec2_all will be created
+  + resource "aws_vpc_security_group_egress_rule" "ec2_all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow outbound package installation and metadata/AWS APIs"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.alb_http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP from Internet"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + to_port                = 80
+    }
+
+  # module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from ALB SG only"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "24110321-24110267"
+          + "Project"     = "terraform-state-locking"
+        }
+      + to_port                      = 80
+    }
+
+Plan: 26 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + active_workspace          = "dev"
+  + alb_dns_name              = (known after apply)
+  + alb_url                   = (known after apply)
+  + cloudwatch_alarm_names    = [
+      + "tf-lab-dev-ec2-web-1-high-cpu",
+      + "tf-lab-dev-ec2-web-2-high-cpu",
+      + "tf-lab-dev-alb-unhealthy-hosts",
+      + "tf-lab-dev-alb-elb-5xx",
+    ]
+  + cloudwatch_dashboard_name = "tf-lab-dev-monitoring"
+  + ec2_instance_ids          = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + ec2_private_ips           = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + environment               = "dev"
+  + public_subnet_ids         = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + vpc_id                    = (known after apply)
+module.vpc.aws_vpc.this: Creating...
+module.vpc.aws_vpc.this: Still creating... [00m10s elapsed]
+module.vpc.aws_vpc.this: Creation complete after 16s [id=vpc-063067e251111c6f1]
+module.vpc.aws_internet_gateway.this: Creating...
+module.vpc.aws_subnet.public[1]: Creating...
+module.vpc.aws_security_group.ec2: Creating...
+module.vpc.aws_subnet.public[0]: Creating...
+module.vpc.aws_route_table.public: Creating...
+module.vpc.aws_security_group.alb: Creating...
+module.alb.aws_lb_target_group.this: Creating...
+module.vpc.aws_internet_gateway.this: Creation complete after 2s [id=igw-0b996a19bb31fa96b]
+module.vpc.aws_route_table.public: Creation complete after 2s [id=rtb-009a8c8367f3420d7]
+module.vpc.aws_route.public_internet: Creating...
+module.vpc.aws_route.public_internet: Creation complete after 2s [id=r-rtb-009a8c8367f3420d71080289494]
+module.vpc.aws_security_group.alb: Creation complete after 5s [id=sg-02e1f1a29d5355441]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Creating...
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Creating...
+module.vpc.aws_security_group.ec2: Creation complete after 5s [id=sg-03ea7cd92e326d6b3]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Creating...
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Creating...
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Creation complete after 0s [id=sgr-034e7263100baffb6]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Creation complete after 0s [id=sgr-0c891a7becff3c828]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Creation complete after 0s [id=sgr-02fea152fd0fb886a]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Creation complete after 0s [id=sgr-0fad2c21cb3dc0438]
+module.alb.aws_lb_target_group.this: Creation complete after 6s [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77]
+module.vpc.aws_subnet.public[1]: Still creating... [00m10s elapsed]
+module.vpc.aws_subnet.public[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_subnet.public[0]: Creation complete after 13s [id=subnet-0bea45a8f68bd8510]
+module.vpc.aws_subnet.public[1]: Creation complete after 13s [id=subnet-0049d155ed4736df7]
+module.vpc.aws_route_table_association.public[1]: Creating...
+module.vpc.aws_route_table_association.public[0]: Creating...
+module.alb.aws_lb.this: Creating...
+module.ec2.aws_instance.web[0]: Creating...
+module.ec2.aws_instance.web[1]: Creating...
+module.vpc.aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-099049156f284d9e9]
+module.vpc.aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-0dc410386da61b7e1]
+module.alb.aws_lb.this: Still creating... [00m10s elapsed]
+module.ec2.aws_instance.web[1]: Still creating... [00m10s elapsed]
+module.ec2.aws_instance.web[0]: Still creating... [00m10s elapsed]
+module.ec2.aws_instance.web[0]: Creation complete after 17s [id=i-0548af849e0102018]
+module.ec2.aws_instance.web[1]: Creation complete after 18s [id=i-06d0f9419022a72b0]
+module.alb.aws_lb_target_group_attachment.web[0]: Creating...
+module.alb.aws_lb_target_group_attachment.web[1]: Creating...
+aws_cloudwatch_metric_alarm.ec2_high_cpu[1]: Creating...
+aws_cloudwatch_metric_alarm.ec2_high_cpu[0]: Creating...
+module.alb.aws_lb_target_group_attachment.web[1]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103802905900000004]
+module.alb.aws_lb_target_group_attachment.web[0]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103803384300000005]
+module.alb.aws_lb.this: Still creating... [00m20s elapsed]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[0]: Creation complete after 4s [id=tf-lab-dev-ec2-web-1-high-cpu]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[1]: Creation complete after 4s [id=tf-lab-dev-ec2-web-2-high-cpu]
+module.alb.aws_lb.this: Still creating... [00m30s elapsed]
+module.alb.aws_lb.this: Still creating... [00m40s elapsed]
+module.alb.aws_lb.this: Still creating... [00m50s elapsed]
+module.alb.aws_lb.this: Still creating... [01m00s elapsed]
+module.alb.aws_lb.this: Still creating... [01m10s elapsed]
+module.alb.aws_lb.this: Still creating... [01m20s elapsed]
+module.alb.aws_lb.this: Still creating... [01m30s elapsed]
+module.alb.aws_lb.this: Still creating... [01m40s elapsed]
+module.alb.aws_lb.this: Still creating... [01m50s elapsed]
+module.alb.aws_lb.this: Still creating... [02m00s elapsed]
+module.alb.aws_lb.this: Still creating... [02m10s elapsed]
+module.alb.aws_lb.this: Still creating... [02m20s elapsed]
+module.alb.aws_lb.this: Creation complete after 2m27s [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/8768c49a4de000e0]
+aws_cloudwatch_dashboard.lab[0]: Creating...
+aws_cloudwatch_metric_alarm.alb_5xx_errors[0]: Creating...
+aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0]: Creating...
+module.alb.aws_lb_listener.http: Creating...
+module.alb.aws_lb_listener.http: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/8768c49a4de000e0/2d791fd4e3dcad2d]
+aws_cloudwatch_dashboard.lab[0]: Creation complete after 2s [id=tf-lab-dev-monitoring]
+aws_cloudwatch_metric_alarm.alb_5xx_errors[0]: Creation complete after 2s [id=tf-lab-dev-alb-elb-5xx]
+aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0]: Creation complete after 2s [id=tf-lab-dev-alb-unhealthy-hosts]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 26 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+active_workspace = "dev"
+alb_dns_name = "tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+alb_url = "http://tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+cloudwatch_alarm_names = tolist([
+  "tf-lab-dev-ec2-web-1-high-cpu",
+  "tf-lab-dev-ec2-web-2-high-cpu",
+  "tf-lab-dev-alb-unhealthy-hosts",
+  "tf-lab-dev-alb-elb-5xx",
+])
+cloudwatch_dashboard_name = "tf-lab-dev-monitoring"
+ec2_instance_ids = [
+  "i-0548af849e0102018",
+  "i-06d0f9419022a72b0",
+]
+ec2_private_ips = [
+  "10.0.1.165",
+  "10.0.2.65",
+]
+environment = "dev"
+public_subnet_ids = [
+  "subnet-0bea45a8f68bd8510",
+  "subnet-0049d155ed4736df7",
+]
+vpc_id = "vpc-063067e251111c6f1"
+active_workspace = "dev"
+alb_dns_name = "tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+alb_url = "http://tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+cloudwatch_alarm_names = tolist([
+  "tf-lab-dev-ec2-web-1-high-cpu",
+  "tf-lab-dev-ec2-web-2-high-cpu",
+  "tf-lab-dev-alb-unhealthy-hosts",
+  "tf-lab-dev-alb-elb-5xx",
+])
+cloudwatch_dashboard_name = "tf-lab-dev-monitoring"
+ec2_instance_ids = [
+  "i-0548af849e0102018",
+  "i-06d0f9419022a72b0",
+]
+ec2_private_ips = [
+  "10.0.1.165",
+  "10.0.2.65",
+]
+environment = "dev"
+public_subnet_ids = [
+  "subnet-0bea45a8f68bd8510",
+  "subnet-0049d155ed4736df7",
+]
+vpc_id = "vpc-063067e251111c6f1"
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+
+=== 3. Waiting for ALB /health HTTP 200 & Generating Traffic ===
+ALB is HEALTHY (HTTP 200) on attempt 1 at 2026-12-23T10:40:26Z
+Sending 30 HTTP requests across 2 AZs for CloudWatch metrics...
+HTTP /health 200 count: 30/30 at 2026-12-23T10:41:44Z
+
+=== 4. Security Audit on Account 291512152185 ===
+-- EC2 IMDSv2 & AZ Check --
+--------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeInstances                                                |
++---------------------+-------------+-----------+------------------------------------------------------------------+
+|  i-06d0f9419022a72b0|  us-east-1b |  required |  arn:aws:iam::291512152185:instance-profile/LabInstanceProfile   |
+|  i-0548af849e0102018|  us-east-1a |  required |  arn:aws:iam::291512152185:instance-profile/LabInstanceProfile   |
++---------------------+-------------+-----------+------------------------------------------------------------------+
+-- EBS Encryption Check --
+------------------------------------------------
+|                DescribeVolumes               |
++------------------------+------+-----+--------+
+|  vol-005db12aee060b3ff |  gp3 |  10 |  True  |
+|  vol-093e59bcb3b3ff4f2 |  gp3 |  10 |  True  |
++------------------------+------+-----+--------+
+-- Security Groups Check --
+[
+    {
+        "Name": "tf-lab-dev-ec2-sg",
+        "Id": "sg-03ea7cd92e326d6b3",
+        "Ingress": [
+            {
+                "Port": 80,
+                "CIDRs": [],
+                "RefSGs": [
+                    "sg-02e1f1a29d5355441"
+                ]
+            }
+        ]
+    },
+    {
+        "Name": "tf-lab-dev-alb-sg",
+        "Id": "sg-02e1f1a29d5355441",
+        "Ingress": [
+            {
+                "Port": 80,
+                "CIDRs": [
+                    "0.0.0.0/0"
+                ],
+                "RefSGs": []
+            }
+        ]
+    }
+]
+-- S3 Bucket tf-state-tai Security Check --
+{
+    "Status": "Enabled"
+}
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+=== 5. S3 State Versioning Recovery Test on Group Bucket (tf-state-tai) ===
+----------------------------------------------------------------------------------------
+|                                  ListObjectVersions                                  |
++----------+-----------------------------+--------+------------------------------------+
+| IsLatest |        LastModified         | Size   |             VersionId              |
++----------+-----------------------------+--------+------------------------------------+
+|  True    |  2026-12-23T10:40:16+00:00  |  58805 |  2sPeq0yXUQHcIX73Skx7TJZkuPXYKzzT  |
+|  False   |  2026-12-23T10:40:13+00:00  |  48651 |  wgp2ZfDG9Yd5CVUGDeGQxUNebWXKZuzZ  |
+|  False   |  2026-12-23T10:38:02+00:00  |  33399 |  qy1fxs8K1H10A5ftglYj5.kC2ucSRvRT  |
+|  False   |  2026-12-17T14:10:25+00:00  |  181   |  0gaRxuumAOBtcFl3fX4cK5I9GtXtr98p  |
+|  False   |  2026-12-17T14:10:12+00:00  |  26010 |  l2kk.uW046Zw6f1uB1jtWea9GcM9TPMR  |
++----------+-----------------------------+--------+------------------------------------+
+Selected historical noncurrent VersionId: wgp2ZfDG9Yd5CVUGDeGQxUNebWXKZuzZ
+{
+    "VersionId": "wgp2ZfDG9Yd5CVUGDeGQxUNebWXKZuzZ",
+    "ETag": "\"bb6d22638251a472263f06dcb2999678\"",
+    "ContentLength": 48651
+}
+{
+    "VersionId": "BYikWVh9mmZ.Ioq_Dy3NzA7kpaY1_cDk",
+    "ETag": "\"bb6d22638251a472263f06dcb2999678\""
+}
+{
+    "VersionId": "BYikWVh9mmZ.Ioq_Dy3NzA7kpaY1_cDk",
+    "ETag": "\"bb6d22638251a472263f06dcb2999678\"",
+    "ContentLength": 48651
+}
+PASS: Restored state copy (env:/dev/restore-check.tfstate) is byte-identical to VersionId wgp2ZfDG9Yd5CVUGDeGQxUNebWXKZuzZ
+a22d784335657cac27d92dda4b189676ea589b0c847dd7ef93f08e588811c9e4
+a22d784335657cac27d92dda4b189676ea589b0c847dd7ef93f08e588811c9e4
+Cleaned up temporary key env:/dev/restore-check.tfstate (live state env:/dev/terraform.tfstate untouched).
+
+=== 6. Drift Detection & Remediation Test on Account 291512152185 ===
+Modifying Name tag out-of-band on i-0548af849e0102018 -> tf-lab-dev-web-1-week3-drift
+-- Running terraform plan (detecting drift) --
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-063067e251111c6f1]
+module.ec2.data.aws_ami.al2023: Read complete after 2s [id=ami-02b71b5edb3df9408]
+module.vpc.aws_security_group.ec2: Refreshing state... [id=sg-03ea7cd92e326d6b3]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-009a8c8367f3420d7]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-0b996a19bb31fa96b]
+module.vpc.aws_security_group.alb: Refreshing state... [id=sg-02e1f1a29d5355441]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0049d155ed4736df7]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bea45a8f68bd8510]
+module.alb.aws_lb_target_group.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Refreshing state... [id=sgr-034e7263100baffb6]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-02fea152fd0fb886a]
+module.vpc.aws_route.public_internet: Refreshing state... [id=r-rtb-009a8c8367f3420d71080289494]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Refreshing state... [id=sgr-0fad2c21cb3dc0438]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Refreshing state... [id=sgr-0c891a7becff3c828]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0dc410386da61b7e1]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-099049156f284d9e9]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/8768c49a4de000e0]
+module.ec2.aws_instance.web[0]: Refreshing state... [id=i-0548af849e0102018]
+module.ec2.aws_instance.web[1]: Refreshing state... [id=i-06d0f9419022a72b0]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[1]: Refreshing state... [id=tf-lab-dev-ec2-web-2-high-cpu]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[0]: Refreshing state... [id=tf-lab-dev-ec2-web-1-high-cpu]
+module.alb.aws_lb_target_group_attachment.web[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103802905900000004]
+module.alb.aws_lb_target_group_attachment.web[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103803384300000005]
+aws_cloudwatch_dashboard.lab[0]: Refreshing state... [id=tf-lab-dev-monitoring]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/8768c49a4de000e0/2d791fd4e3dcad2d]
+aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0]: Refreshing state... [id=tf-lab-dev-alb-unhealthy-hosts]
+aws_cloudwatch_metric_alarm.alb_5xx_errors[0]: Refreshing state... [id=tf-lab-dev-alb-elb-5xx]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.ec2.aws_instance.web[0] will be updated in-place
+  ~ resource "aws_instance" "web" {
+        id                                   = "i-0548af849e0102018"
+      ~ tags                                 = {
+          ~ "Name" = "tf-lab-dev-web-1-week3-drift" -> "tf-lab-dev-web-1"
+        }
+      ~ tags_all                             = {
+          ~ "Name"        = "tf-lab-dev-web-1-week3-drift" -> "tf-lab-dev-web-1"
+            # (4 unchanged elements hidden)
+        }
+        # (39 unchanged attributes hidden)
+
+        # (8 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...
+-- Remediating drift via terraform apply --
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-063067e251111c6f1]
+module.ec2.data.aws_ami.al2023: Read complete after 2s [id=ami-02b71b5edb3df9408]
+module.vpc.aws_security_group.ec2: Refreshing state... [id=sg-03ea7cd92e326d6b3]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-0b996a19bb31fa96b]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-009a8c8367f3420d7]
+module.vpc.aws_security_group.alb: Refreshing state... [id=sg-02e1f1a29d5355441]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bea45a8f68bd8510]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0049d155ed4736df7]
+module.alb.aws_lb_target_group.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Refreshing state... [id=sgr-0fad2c21cb3dc0438]
+module.vpc.aws_route.public_internet: Refreshing state... [id=r-rtb-009a8c8367f3420d71080289494]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Refreshing state... [id=sgr-034e7263100baffb6]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-02fea152fd0fb886a]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Refreshing state... [id=sgr-0c891a7becff3c828]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-099049156f284d9e9]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0dc410386da61b7e1]
+module.ec2.aws_instance.web[0]: Refreshing state... [id=i-0548af849e0102018]
+module.ec2.aws_instance.web[1]: Refreshing state... [id=i-06d0f9419022a72b0]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/8768c49a4de000e0]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/8768c49a4de000e0/2d791fd4e3dcad2d]
+aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0]: Refreshing state... [id=tf-lab-dev-alb-unhealthy-hosts]
+aws_cloudwatch_metric_alarm.alb_5xx_errors[0]: Refreshing state... [id=tf-lab-dev-alb-elb-5xx]
+aws_cloudwatch_dashboard.lab[0]: Refreshing state... [id=tf-lab-dev-monitoring]
+module.alb.aws_lb_target_group_attachment.web[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103802905900000004]
+module.alb.aws_lb_target_group_attachment.web[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103803384300000005]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[1]: Refreshing state... [id=tf-lab-dev-ec2-web-2-high-cpu]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[0]: Refreshing state... [id=tf-lab-dev-ec2-web-1-high-cpu]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.ec2.aws_instance.web[0] will be updated in-place
+  ~ resource "aws_instance" "web" {
+        id                                   = "i-0548af849e0102018"
+      ~ tags                                 = {
+          ~ "Name" = "tf-lab-dev-web-1-week3-drift" -> "tf-lab-dev-web-1"
+        }
+      ~ tags_all                             = {
+          ~ "Name"        = "tf-lab-dev-web-1-week3-drift" -> "tf-lab-dev-web-1"
+            # (4 unchanged elements hidden)
+        }
+        # (39 unchanged attributes hidden)
+
+        # (8 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+module.ec2.aws_instance.web[0]: Modifying... [id=i-0548af849e0102018]
+module.ec2.aws_instance.web[0]: Modifications complete after 5s [id=i-0548af849e0102018]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+active_workspace = "dev"
+alb_dns_name = "tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+alb_url = "http://tf-lab-dev-alb-1984902501.us-east-1.elb.amazonaws.com"
+cloudwatch_alarm_names = tolist([
+  "tf-lab-dev-ec2-web-1-high-cpu",
+  "tf-lab-dev-ec2-web-2-high-cpu",
+  "tf-lab-dev-alb-unhealthy-hosts",
+  "tf-lab-dev-alb-elb-5xx",
+])
+cloudwatch_dashboard_name = "tf-lab-dev-monitoring"
+ec2_instance_ids = [
+  "i-0548af849e0102018",
+  "i-06d0f9419022a72b0",
+]
+ec2_private_ips = [
+  "10.0.1.165",
+  "10.0.2.65",
+]
+environment = "dev"
+public_subnet_ids = [
+  "subnet-0bea45a8f68bd8510",
+  "subnet-0049d155ed4736df7",
+]
+vpc_id = "vpc-063067e251111c6f1"
+-- Verifying clean state after remediation --
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+module.ec2.data.aws_ami.al2023: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-063067e251111c6f1]
+module.ec2.data.aws_ami.al2023: Read complete after 1s [id=ami-02b71b5edb3df9408]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-0b996a19bb31fa96b]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-009a8c8367f3420d7]
+module.vpc.aws_security_group.ec2: Refreshing state... [id=sg-03ea7cd92e326d6b3]
+module.vpc.aws_security_group.alb: Refreshing state... [id=sg-02e1f1a29d5355441]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bea45a8f68bd8510]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0049d155ed4736df7]
+module.alb.aws_lb_target_group.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77]
+module.vpc.aws_vpc_security_group_egress_rule.ec2_all: Refreshing state... [id=sgr-0fad2c21cb3dc0438]
+module.vpc.aws_vpc_security_group_egress_rule.alb_all: Refreshing state... [id=sgr-034e7263100baffb6]
+module.vpc.aws_vpc_security_group_ingress_rule.ec2_http_from_alb: Refreshing state... [id=sgr-0c891a7becff3c828]
+module.vpc.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-02fea152fd0fb886a]
+module.vpc.aws_route.public_internet: Refreshing state... [id=r-rtb-009a8c8367f3420d71080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0dc410386da61b7e1]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-099049156f284d9e9]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:loadbalancer/app/tf-lab-dev-alb/8768c49a4de000e0]
+module.ec2.aws_instance.web[1]: Refreshing state... [id=i-06d0f9419022a72b0]
+module.ec2.aws_instance.web[0]: Refreshing state... [id=i-0548af849e0102018]
+aws_cloudwatch_metric_alarm.alb_unhealthy_hosts[0]: Refreshing state... [id=tf-lab-dev-alb-unhealthy-hosts]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:listener/app/tf-lab-dev-alb/8768c49a4de000e0/2d791fd4e3dcad2d]
+aws_cloudwatch_metric_alarm.alb_5xx_errors[0]: Refreshing state... [id=tf-lab-dev-alb-elb-5xx]
+aws_cloudwatch_dashboard.lab[0]: Refreshing state... [id=tf-lab-dev-monitoring]
+module.alb.aws_lb_target_group_attachment.web[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103803384300000005]
+module.alb.aws_lb_target_group_attachment.web[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:291512152185:targetgroup/tf-lab-dev-tg/f787f330b1e6aa77-20261223103802905900000004]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[1]: Refreshing state... [id=tf-lab-dev-ec2-web-2-high-cpu]
+aws_cloudwatch_metric_alarm.ec2_high_cpu[0]: Refreshing state... [id=tf-lab-dev-ec2-web-1-high-cpu]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...
+
+=== 7. CloudWatch Dashboard, Alarms & Metrics Verification ===
+-----------------------------------------------------------------------------------------
+|                                    ListDashboards                                     |
++---------------------------------------------------------------------------------------+
+||                                  DashboardEntries                                   ||
+|+---------------+---------------------------------------------------------------------+|
+||  DashboardArn |  arn:aws:cloudwatch::291512152185:dashboard/tf-lab-dev-monitoring   ||
+||  DashboardName|  tf-lab-dev-monitoring                                              ||
+||  LastModified |  2026-12-23T17:40:15+07:00                                          ||
+||  Size         |  891                                                                ||
+|+---------------+---------------------------------------------------------------------+|
+------------------------------------------------------------------------------------
+|                                  DescribeAlarms                                  |
++-------------------------+----------------------------------+--------+------------+
+|         Metric          |              Name                | State  | Threshold  |
++-------------------------+----------------------------------+--------+------------+
+|  HTTPCode_ELB_5XX_Count |  tf-lab-dev-alb-elb-5xx          |  OK    |  1.0       |
+|  UnHealthyHostCount     |  tf-lab-dev-alb-unhealthy-hosts  |  OK    |  1.0       |
+|  CPUUtilization         |  tf-lab-dev-ec2-web-1-high-cpu   |  OK    |  80.0      |
+|  CPUUtilization         |  tf-lab-dev-ec2-web-2-high-cpu   |  OK    |  80.0      |
++-------------------------+----------------------------------+--------+------------+
+Done live verification at 2026-12-23T10:43:23Z
